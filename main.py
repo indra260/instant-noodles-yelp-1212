@@ -1,29 +1,31 @@
-"""Write an instant-noodle pack's one-line Yelp review to /output/entry.txt.
+"""Write one instant-noodle pack's Yelp review to /output/entry.txt.
 
-One deterministic line, standard library only. The pack's complaint is
-built from its own machinery: the three-minute steep is the one deadline
-its owner respects all week, timed to the second at 2:14 a.m., while the
-essay due at nine sits unstarted underneath the bowl. The star row opens
-the line so the review shape reads first, and the last clause delivers
-the verdict instead of a whine.
+The scene is a confession, not a complaint about being boiled. At
+2:03 a.m., on his third packet this week, the owner tells the pack
+things his therapist charges $180 an hour to hear. The pack is the
+cheaper listener by exactly the price of itself: 59 cents. So the
+review's verdict is not that he eats noodles at night, but that he
+has found a confessional that cannot repeat anything, because the
+last clause removes the witness the only way a packet can be
+removed. The star row comes first so the Yelp shape reads before
+the confession starts, and nothing follows the payoff.
 """
 
 import os
 
 LINE = (
-    "★★☆☆☆ 2:14 a.m.: he timed my three minutes to the second — "
-    "the first deadline he's respected all week — then ate me over "
-    "the essay due at nine he hadn't started."
+    "★★☆☆☆ At 2:03 a.m., on his third packet this week, he told me "
+    "things his therapist charges $180 an hour to hear — then paid "
+    "59 cents and ate the evidence."
 )
 
-
-EXPECTED_CHARS = 161
+EXPECTED_CHARS = 154
 
 
 def main() -> None:
     # Gate: one UTF-8 line of 1 to 199 characters, not only whitespace.
-    # The exact-length assert pins the duel-winning text: any future
-    # edit to LINE must re-run the duel, not slip in silently.
+    # Pinning the exact length means any edit to the winning line has
+    # to re-run the duel instead of drifting in unnoticed.
     assert len(LINE) == EXPECTED_CHARS
     assert 1 <= len(LINE) <= 199
     assert LINE.strip() == LINE and "\n" not in LINE
